@@ -75,6 +75,42 @@ Instead they exist over some volumen defined by the smootheing kernel, $W$, and 
 * Integration of Forces
 ** Euler Method
 ** Symplectic Methods
+*** Leapfrog Method
+1. Kick
+   $$
+   v = v_old + f*dt
+   $$
+2. Drift
+   $$
+   x = x_old + v*dt
+   $$
+3. Kick
+   v_new = v + f_new * dt
+
+Or
+
+1. Drift
+2. Kick
+3. Drift
+*** Velocity-Verlet Method
+1. Calculate forces
+2. Updated position with Taylor expansion
+   $$
+   x_{new} = x_{old} + v \Delta t + 0.5 F_{old} (\Delta t)^{2}
+   $$
+3. Calculate force based on updated positions
+   $$
+   F_{new} = F(x_{new})
+   $$
+
+4. Update velocities based on average of current and past forces
+   $$
+   v_{new} = v_{old} + 0.5(F_{old} + F_{new})(\Delta t)
+   $$
+
+
+
+
 * Fluid Dynamics
 ** Smoothed Particle Hydrodynamics
 \[
