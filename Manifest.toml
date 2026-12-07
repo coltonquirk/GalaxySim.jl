@@ -2,7 +2,7 @@
 
 julia_version = "1.13.4"
 manifest_format = "2.1"
-project_hash = "7c7aa5b54cc62328205b1f7ff0bdb5bf1f441ce7"
+project_hash = "73738a99a3d8b62d4c92c7212f77a53a39c75abe"
 
 [[deps.ANSIColoredPrinters]]
 git-tree-sha1 = "574baf8110975760d391c710b6341da1afa48d8c"
@@ -673,7 +673,7 @@ uuid = "e9467ef8-e4e7-5192-8a1a-b1aee30e663a"
 version = "0.13.17"
 
 [[deps.GalaxySim]]
-deps = ["CairoMakie", "DataStructures", "GLMakie", "LinearAlgebra", "Makie", "Pluto", "Revise", "WGLMakie"]
+deps = ["CairoMakie", "DataStructures", "GLMakie", "LinearAlgebra", "Makie", "Pluto", "ProgressBars", "Revise", "WGLMakie"]
 path = "."
 uuid = "b01cb5ff-5afe-4778-97e3-a0def5fd99d1"
 version = "0.1.0"
@@ -1528,6 +1528,13 @@ version = "0.5.7"
 deps = ["Unicode"]
 uuid = "de0858da-6303-5e67-8744-51eddeeeb8d7"
 version = "1.11.0"
+
+[[deps.ProgressBars]]
+deps = ["Printf"]
+git-tree-sha1 = "b437cdb0385ed38312d91d9c00c20f3798b30256"
+registries = "General"
+uuid = "49802e3a-d2f1-5c88-81d8-b72133a6f568"
+version = "1.5.1"
 
 [[deps.ProgressMeter]]
 deps = ["Printf"]
