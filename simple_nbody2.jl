@@ -37,7 +37,17 @@ end
 
 function integrate!(t::Float64, particles::Vector{<:Particle}, force::Function, Δt::Float64)
     fR = calc_forces(particles, force)
+    for (i, p) in enumerate(particles)
+        p.pos += p.vel * Δt + 0.5 * fR[i, :] * Δt * Δt # Δt^2
+    end
+    fR_new = calc_forces(particles, force)
+    for (i, p) in enumerate(particles)
+        p.vel += 0.5 * (fR[i, :] + fR_new[i, :]) * Δt
+    end
+end
 
+function leapfrog!(particles, force, Δt)
+    fR = calc_forces(particles, force)
     # TODO: Can I combine the for loops? There is something I vaguely remember about different timesteps/step
     # Kick
     for (i, p) in enumerate(particles)
@@ -56,6 +66,8 @@ function integrate!(t::Float64, particles::Vector{<:Particle}, force::Function, 
     end
 end
 
+
+# TODO: Add reasonablee display of progress
 function simulate(
     particles::Vector{<:Particle},
     force::Function;
@@ -266,6 +278,8 @@ const pt = 4/3
 black_latexfonts = merge(theme_black(), theme_latexfonts());
 set_theme!(black_latexfonts)
 
+# TODO: Display initial conditions
+
 function plot_hist(hist; skip=100)
     N = size(hist)[2] # ÷3
     fig = Figure(size=(7inch, 10inch), fontsize=24pt)
@@ -278,6 +292,8 @@ function plot_hist(hist; skip=100)
     fig
 end
 
+# TODO: Add indicator of time
+#
 function anim_hist(hist; limits=(nothing, nothing, nothing), skip=100, seconds=1e-2)
     idx = Observable(1)
 
@@ -323,7 +339,7 @@ anim_hist(
     seconds = 1e-2
 )
 
-sol = simulate(:solar_system, grav_force; tf=500.0, Δt=1e-4)
+sol = simulate(:solar_system, grav_force; tf=10.0, Δt=1e-4)
 plot_hist(sol; skip=1000)
 anim_hist(
     sol;
@@ -351,10 +367,11 @@ anim_hist(
     seconds = 1e-4
 )
 
-rand_particles = random_particles(3)
-hist_rand = simulate(rand_particles, grav_force; tf=10.0, Δt=1e-4)
 
 hist_rand = simulate(:random, grav_force; tf=10.0, Δt=1e-4)
+
+rand_particles = random_particles(5)
+hist_rand = simulate(rand_particles, grav_force; tf=10.0, Δt=1e-4)
 plot_hist(hist_rand; skip=500)
 anim_hist(
     hist_rand;
